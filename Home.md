@@ -68,6 +68,22 @@ echo 'Code: ' . $groupFinder->code() . '<br>';
 echo 'Group code: ' . GroupTools::findById(3)->code();
 ```
 
+## Highload-блоки
+`HlBlockTools` позволяет искать Highload-блоки по их имени, или наоборот, Highload-блок по идентификатору
+
+```php
+<?php
+use Bex\Tools\HlBlockTools;
+
+// Ищем по имени нужный Highload-блок
+$hlBlockFinder = HlBlockTools::find('ReferenceName');
+$hlBlockId = $hlBlockFinder->id();
+
+// Поиск по идентификатору
+$hlBlockName = HlBlockTools::findById(2)->name();
+
+```
+
 # Finder
 Файндер (`\Bex\Tools\Finder`) осуществляет быстрый поиск данных в стандартных структурах Битрикса с их последующим кешированием для ускорения повторных запросов и исключения необходимости обращения к СУБД. Этот абстрактный класс используется для реализации АПИ по работе с конкретной структурой данных, например: классы `IblockFinder` и `GroupFinder` — его наследники.
 
